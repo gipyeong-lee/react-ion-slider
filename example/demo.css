@@ -1,0 +1,102 @@
+:root {
+  color: #1c2430;
+  background: #fff;
+  font:
+    16px / 1.5 system-ui,
+    sans-serif;
+}
+body {
+  margin: 0;
+}
+main {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 56px 24px 96px;
+}
+h1 {
+  margin: 0;
+  font-size: 40px;
+  letter-spacing: -0.02em;
+}
+h2 {
+  margin: 56px 0 16px;
+  font-size: 24px;
+}
+h3 {
+  margin: 0;
+  font-size: 17px;
+}
+header p {
+  max-width: 34em;
+  font-size: 18px;
+}
+.install code,
+pre {
+  background: #f3f5f8;
+  border-radius: 6px;
+}
+.install code {
+  display: inline-block;
+  white-space: nowrap;
+  padding: 6px 10px;
+  margin-right: 12px;
+}
+.stage {
+  padding: 40px 32px;
+  border: 1px solid #d5dbe4;
+  border-radius: 10px;
+}
+.readout {
+  font-variant-numeric: tabular-nums;
+}
+.readout output {
+  font-weight: 600;
+}
+.controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 24px;
+}
+fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+legend {
+  padding: 0 0 8px;
+  font-weight: 600;
+}
+.field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.field input {
+  width: 96px;
+  padding: 4px 8px;
+  font: inherit;
+  border: 1px solid #b3bdcb;
+  border-radius: 6px;
+}
+pre {
+  margin: 24px 0 0;
+  padding: 16px;
+  overflow-x: auto;
+  font-size: 14px;
+}
+.examples {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+  gap: 40px 56px;
+}
+article p {
+  margin: 4px 0 16px;
+}
+article .field {
+  justify-content: flex-start;
+  margin-top: 16px;
+}

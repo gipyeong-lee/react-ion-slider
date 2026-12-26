@@ -1,232 +1,238 @@
-<!--
-*** Thanks for checking out this README Template. If you have a suggestion that would
-*** make this better please fork the repo and create a pull request or simple open
-*** an issue with the tag "enhancement".
-*** Thanks again! Now go create something AMAZING! :D
--->
+# react-ion-slider
 
-<!-- PROJECT SHIELDS -->
-<!--
-*** I'm using markdown "reference style" links for readability.
-*** Reference links are enclosed in brackets [ ] instead of parentheses ( ).
-*** See the bottom of this document for the declaration of the reference variables
-*** for build-url, contributors-url, etc. This is an optional, concise syntax you may use.
-*** https://www.markdownguide.org/basic-syntax/#reference-style-links
--->
-[![NPM](https://img.shields.io/npm/v/react-ion-slider.svg)](https://www.npmjs.com/package/react-ion-slider)
-[![JavaScript Style Guide](https://img.shields.io/badge/code_style-standard-brightgreen.svg)](https://standardjs.com)
+[![npm](https://img.shields.io/npm/v/react-ion-slider.svg)](https://www.npmjs.com/package/react-ion-slider)
+[![CI](https://github.com/gipyeong-lee/react-ion-slider/actions/workflows/ci.yml/badge.svg)](https://github.com/gipyeong-lee/react-ion-slider/actions/workflows/ci.yml)
+[![license](https://img.shields.io/npm/l/react-ion-slider.svg)](./LICENSE)
 
-<!-- PROJECT LOGO -->
-<br />
-<p align="center">
-  <a href="https://github.com/gipyeong-lee/react-ion-slider"><h3 align="center">react-ion-slider</h3></a>
-    <a href="http://ionden.com/a/plugins/ion.rangeSlider/api.html"><strong>Explore the docs »</strong></a>
-    <br />
-    <br />
-    <a href="https://gipyeong-lee.github.io/react-ion-slider/">View Demo</a>
-    ·
-    <a href="https://github.com/gipyeong-lee/react-ion-slider/issues">Report Bug</a>
-    ·
-  <a href="https://github.com/gipyeong-lee/react-ion-slider/issues">Request Feature</a>
- </p>
+The [ion.rangeSlider](https://github.com/IonDen/ion.rangeSlider) look and options as a native React component.
 
-<!-- TABLE OF CONTENTS -->
-## Table of Contents
+- **No jQuery and no dependencies.** React 16.8 or newer is all it needs.
+- **Server rendering works.** The first paint is already in place, in Next.js or any other framework.
+- **Accessible.** Real `role="slider"` handles, full keyboard support, visible focus.
+- **Typed.** Written in TypeScript; a double slider's value is a `[number, number]`.
+- **Extensible.** Six skins, CSS variables, render props, and a headless hook.
 
-- [Table of Contents](#table-of-contents)
-- [About The Project](#about-the-project)
-- [Getting Started](#getting-started)
-  - [Prerequisites](#prerequisites)
-  - [Installation](#installation)
-- [Usage](#usage)
-  - [Get Started](#get-started)
-    - [Normal](#normal)
-    - [Next.js](#nextjs)
-  - [Supported Props](#supported-props)
-  - [Ref Functions](#ref-functions)
-- [Roadmap](#roadmap)
-- [Contributing](#contributing)
-- [License](#license)
-- [Contact](#contact)
-- [Reference](#reference)
+[**Live demo and playground**](https://gipyeong-lee.github.io/react-ion-slider/) · [Coming from v1?](./MIGRATION.md)
 
-<!-- ABOUT THE PROJECT -->
-## About The Project
-
-Ion-rangeslider react module, this module mapping `ion-rangeslider` properties to props.
-
-<!-- GETTING STARTED -->
-## Getting Started
-
-This is an example of how you may give instructions on setting up your project locally.
-To get a local copy up and running follow these simple example steps.
-
-### Prerequisites
-
-This is an example of how to list things you need to use the software and how to install them.
-
-- npm
+## Install
 
 ```sh
-npm install npm@latest -g
+npm install react-ion-slider
 ```
 
-- react
+```tsx
+import IonRangeSlider from 'react-ion-slider'
+import 'react-ion-slider/styles.css'
 
-```sh
-npm install --save react react-dom
+;<IonRangeSlider aria-label="Volume" min={0} max={100} defaultValue={40} />
 ```
 
-### Installation
+Import the stylesheet before your own CSS, so that your rules win.
 
-1. Npm install
-
-   ```sh
-   npm install --save react-ion-slider
-   ```
-
-   ```
-   yarn add react-ion-slider --save
-   ```
-
-<!-- USAGE EXAMPLES -->
 ## Usage
 
-### Get Started
+### Controlled
 
-#### Normal
+```tsx
+const [price, setPrice] = useState<[number, number]>([200, 700])
 
-1. Before using `react-ion-slider` please import module
-
-```js
-import IonRangeSlider from 'react-ion-slider'
+<IonRangeSlider
+  type="double"
+  aria-label="Price"
+  min={0}
+  max={1000}
+  value={price}
+  onValueChange={setPrice}
+  onValueCommit={(value) => search(value)} // once, when the handle is released
+/>
 ```
 
-2. Implement below codes in the react render method
+### With the ion.rangeSlider options
 
-```js
-  <IonRangeSlider type={} min={} max={} from={} to={} step={} values={} keyboard={} />
+```tsx
+;<IonRangeSlider
+  type="double"
+  skin="round"
+  min={0}
+  max={1000}
+  from={200}
+  to={700}
+  prefix="$"
+  grid
+  onFinish={({ from, to }) => search(from, to)}
+/>
 ```
 
-3. Update options manually without componentDidMount
+`from` and `to` set the position and move the handles whenever the _props change_. In between, the user moves them freely. Use `value` when the parent must have the last word.
 
-```js
-<IonRangeSlider ref={r => this.ionSlider = r} />
+### Your own list of entries
 
-this.ionSlider.update({skin: 'flat', min: 100, max: 500, from: 120, to: 240, type: 'double'})
+```tsx
+;<IonRangeSlider values={['S', 'M', 'L', 'XL']} from={1} onChange={(r) => setSize(r.from_value)} />
 ```
 
-#### Next.js
+With `values`, positions (`from`, `to`, `value`) are indexes. The entry itself is in `from_value` and `to_value`.
 
-1. Before using `react-ion-slider` please import jquery module in your HEAD
+### In a form
 
-```js
-<Head>
-        <title>Create Next App</title>
-        <link rel="icon" href="/favicon.ico" />
-        <script src="https://code.jquery.com/jquery-3.5.1.min.js" integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0=" crossOrigin="anonymous"></script>
-</Head>
+```tsx
+;<IonRangeSlider name="price" type="double" min={0} max={1000} />
 ```
 
-2. Please load using dynamic import
+A hidden input submits `from;to` (or the single value), and follows a form reset.
 
-```js
-const IonRangeSlider = dynamic(() => import('react-ion-slider'),{ssr: false})
+### Next.js
+
+Works as is, in the App Router and the Pages Router. No `dynamic(..., { ssr: false })` and no script tag. Pass callbacks from a client component.
+
+## Styling
+
+Set variables on the slider or any ancestor:
+
+```tsx
+;<IonRangeSlider skin="round" style={{ '--irs-accent': '#0f7b5f' } as React.CSSProperties} />
 ```
 
-### Supported Props
+| Variable            | Meaning                                                                 |
+| ------------------- | ----------------------------------------------------------------------- |
+| `--irs-accent`      | Bar, handle and value labels                                            |
+| `--irs-track-color` | The line behind the bar                                                 |
+| `--irs-handle-size` | Handle width. Set this instead of `width`, since positions depend on it |
+| `--irs-focus-color` | Focus ring                                                              |
 
-| Option                 | Defaults | Type     | Description                                                                                                                                                              |
-|------------------------|----------|----------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Basic setup            |          |          |                                                                                                                                                                          |
-| type                   | "single" | string   | Choose slider type, could be single - for one handle, or double for two handles                                                                                          |
-| min                    | 10       | number   | Set slider minimum value                                                                                                                                                 |
-| max                    | 100      | number   | Set slider maximum value                                                                                                                                                 |
-| from                   | min      | number   | Set start position for left handle (or for single handle)                                                                                                                |
-| to                     | max      | number   | Set start position for right handle                                                                                                                                      |
-| Advanced setup         |          |          |                                                                                                                                                                          |
-| step                   | 1        | number   | Set sliders step. Always > 0. Could be fractional.                                                                                                                       |
-| values                 | []       | array    | Set up your own array of possible slider values. They could be numbers or strings. If the values array is set up, min, max and step param, are no longer can be changed. |
-| keyboard               | TRUE     | boolean  | Activates keyboard controls. Move left: ←, ↓, A, S. Move right: →, ↑, W, D.                                                                                              |
-| Grid setup             |          |          |                                                                                                                                                                          |
-| grid                   | FALSE    | boolean  | Enables grid of values.                                                                                                                                                  |
-| grid_margin            | TRUE     | boolean  | Set left and right grid borders.                                                                                                                                         |
-| grid_num               | 4        | number   | Number of grid units.                                                                                                                                                    |
-| grid_snap              | FALSE    | boolean  | Snap grid to sliders step (step param). If activated, grid_num will not be used.                                                                                         |
-| Interval control       |          |          |                                                                                                                                                                          |
-| drag_interval          | FALSE    | boolean  | Allow user to drag whole range. Only in double type                                                                                                                      |
-| min_interval           | —        | number   | Set minimum diapason between sliders. Only in double type                                                                                                                |
-| max_interval           | —        | number   | Set maximum diapason between sliders. Only in double type                                                                                                                |
-| Handles control        |          |          |                                                                                                                                                                          |
-| from_fixed             | FALSE    | boolean  | Fix position of left (or single) handle.                                                                                                                                 |
-| from_min               | min      | number   | Set minimum limit for left handle.                                                                                                                                       |
-| from_max               | max      | number   | Set the maximum limit for left handle                                                                                                                                    |
-| from_shadow            | FALSE    | boolean  | Highlight the limits for left handle                                                                                                                                     |
-| to_fixed               | FALSE    | boolean  | Fix position of right handle.                                                                                                                                            |
-| to_min                 | min      | number   | Set the minimum limit for right handle                                                                                                                                   |
-| to_max                 | max      | number   | Set the maximum limit for right handle                                                                                                                                   |
-| to_shadow              | FALSE    | boolean  | Highlight the limits for right handle                                                                                                                                    |
-| UI control             |          |          |                                                                                                                                                                          |
-| skin                   | "flat"   | string   | Choose UI skin to use                                                                                                                                                    |
-| hide_min_max           | FALSE    | boolean  | Hides min and max labels                                                                                                                                                 |
-| hide_from_to           | FALSE    | boolean  | Hide from and to labels                                                                                                                                                  |
-| force_edges            | FALSE    | boolean  | Slider will be always inside it's container.                                                                                                                             |
-| extra_classes          | —        | string   | Traverse extra CSS-classes to slider container                                                                                                                           |
-| block                  | FALSE    | boolean  | Locks slider and makes it inactive (visually). input is NOT disabled. Can still be send with forms.                                                                      |
-| Prettify numbers       |          |          |                                                                                                                                                                          |
-| prettify_enabled       | TRUE     | boolean  | Improve readability of long numbers. 10000000 → 10 000 000                                                                                                               |
-| prettify_separator     | " "      | string   | Set up your own separator for long numbers. 10 000, 10.000, 10-000 etc.                                                                                                  |
-| prettify               | null     | function | Set up your own prettify function. Can be anything. For example, you can set up unix time as slider values and than transform them to cool looking dates.                |
-| —                      |          |          |                                                                                                                                                                          |
-| prefix                 | —        | string   | Set prefix for values. Will be set up right before the number: $100                                                                                                      |
-| postfix                | —        | string   | Set postfix for values. Will be set up right after the number: 100k                                                                                                      |
-| max_postfix            | —        | string   | Special postfix, used only for maximum value. Will be showed after handle will reach maximum right position. For example 0 — 100+                                        |
-| decorate_both          | TRUE     | boolean  | Used for "double" type and only if prefix or postfix was set up. Determine how to decorate close values. For example: $10k — $100k or $10 — 100k                         |
-| values_separator       | " — "    | string   | Set your own separator for close values. Used for double type. Default: 10 — 100. Or you may set: 10 to 100, 10 + 100, 10 → 100 etc.                                     |
-| Data control           |          |          |                                                                                                                                                                          |
-| input_values_separator | " ; "    | string   | Separator for double values in input value property. Default FROM;TO. Only for double type                                                                               |
-| disable                | FALSE    | boolean  | Locks slider and makes it inactive. inputis disabled too. Invisible to forms.                                                                                            |
-| Callbacks              |          |          |                                                                                                                                                                          |
-| scope                  | null     | object   | Scope for callbacks. Pass any object. Callback will be executed like this: onChange.call(scope);                                                                         |
-| onStart                | null     | function | Callback. Is called on slider start.                                                                                                                                     |
-| onChange               | null     | function | Callback. IS called on each values change.                                                                                                                               |
-| onFinish               | null     | function | Callback. Is called than user releases handle.                                                                                                                           |
-| onUpdate               | null     | function | Callback. Is called than slider is modified by external methods update or reset.                                                                                         |
+The class names are those of ion.rangeSlider (`.irs-line`, `.irs-bar`, `.irs-handle`, …), so existing themes carry over. `skin="mine"` adds the class `irs--mine` for a skin of your own.
 
-### Ref Functions
+Labels and handles can be replaced:
 
-| Option | Defaults | Type     | Description                     |
-|--------|----------|----------|---------------------------------|
-| update | null     | function | You can update options manually |
+```tsx
+;<IonRangeSlider
+  renderLabel={({ kind, text, value }) => (kind === 'max' ? <b>{text}</b> : text)}
+  renderHandle={({ name, value, active }) => <Thumb pressed={active} />}
+/>
+```
 
-<!-- ROADMAP -->
-## Roadmap
+### Headless
 
-See the [open issues](https://github.com/gipyeong-lee/react-ion-slider/issues) for a list of proposed features (and known issues).
+`useRangeSlider` has all of the behaviour and none of the markup:
 
-<!-- CONTRIBUTING -->
+```tsx
+import { useRangeSlider } from 'react-ion-slider'
+
+function MySlider(props) {
+  const slider = useRangeSlider(props)
+  return (
+    <div {...slider.getRootProps()} style={{ position: 'relative', height: 24, touchAction: 'pan-y' }}>
+      <div {...slider.getPartProps('line')} className="my-track" />
+      <span
+        {...slider.getHandleProps('from')}
+        aria-label="Volume"
+        style={{
+          position: 'absolute',
+          width: 20,
+          height: 20,
+          left: `calc((100% - 20px) * ${slider.position.from})`,
+        }}
+      />
+      <input {...slider.getInputProps()} />
+    </div>
+  )
+}
+```
+
+The track ends half a handle inside the root element on both sides, which is what the `calc()` accounts for.
+
+## Props
+
+### Value
+
+| Prop           | Default      | Description                                                                        |
+| -------------- | ------------ | ---------------------------------------------------------------------------------- |
+| `type`         | `'single'`   | `'single'` or `'double'`                                                           |
+| `value`        |              | Controlled value: a number, or `[from, to]` on a double slider                     |
+| `defaultValue` |              | Starting value when uncontrolled                                                   |
+| `from`, `to`   | `min`, `max` | Handle positions, see above                                                        |
+| `min`, `max`   | `10`, `100`  | Range. `max` is always reachable, also when it is not a whole number of steps away |
+| `step`         | `1`          | Every value is `min` plus whole steps                                              |
+| `values`       |              | List of strings or numbers to pick from; replaces `min`, `max` and `step`          |
+
+### Behaviour
+
+| Prop                                       | Default | Description                                             |
+| ------------------------------------------ | ------- | ------------------------------------------------------- |
+| `disable` / `disabled`                     | `false` | Inactive, not submitted with a form                     |
+| `block`                                    | `false` | Inactive, still submitted                               |
+| `keyboard`                                 | `true`  | Arrows, W A S D, Page Up/Down, Home, End                |
+| `min_interval`, `max_interval`             |         | Limits for the distance between the handles             |
+| `drag_interval`                            | `false` | Drag the whole interval by its bar                      |
+| `drag_over_limit`                          | `false` | A handle pushes the other one instead of stopping at it |
+| `from_fixed`, `to_fixed`                   | `false` | Lock a handle                                           |
+| `from_min`, `from_max`, `to_min`, `to_max` |         | Limits for one handle                                   |
+| `from_shadow`, `to_shadow`                 | `false` | Show those limits on the track                          |
+
+### Appearance
+
+| Prop                                        | Default  | Description                                                                            |
+| ------------------------------------------- | -------- | -------------------------------------------------------------------------------------- |
+| `skin`                                      | `'flat'` | `flat`, `big`, `modern`, `round`, `sharp`, `square`, or your own                       |
+| `grid`                                      | `false`  | Show a scale below the track                                                           |
+| `grid_num`                                  | `4`      | Preferred number of grid units. May be adjusted so that labels sit on reachable values |
+| `grid_snap`                                 | `false`  | One unit per step, up to 50                                                            |
+| `grid_margin`                               | `true`   | Align the grid with the handle centres                                                 |
+| `hide_min_max`, `hide_from_to`              | `false`  | Hide labels                                                                            |
+| `force_edges`                               | `false`  | Keep labels inside the slider                                                          |
+| `id`, `className`, `style`, `extra_classes` |          | Go on the root element                                                                 |
+
+### Formatting
+
+| Prop                                      | Default    | Description                                |
+| ----------------------------------------- | ---------- | ------------------------------------------ |
+| `prettify`                                |            | `(value: number) => string` for all labels |
+| `prettify_grid`, `prettify_min_max`       | `prettify` | The same for some labels only              |
+| `prettify_enabled`                        | `true`     | Turn formatting off                        |
+| `prettify_separator`                      | `' '`      | Thousands separator                        |
+| `prefix`, `postfix`                       |            | Around every value                         |
+| `min_prefix`, `max_prefix`, `max_postfix` |            | On the first or last value only            |
+| `decorate_both`                           | `true`     | Decorate both values of a merged label     |
+| `values_separator`                        | `' — '`    | Between the values of a merged label       |
+| `input_values_separator`                  | `';'`      | Between the values in the form input       |
+
+### Accessibility and forms
+
+| Prop                            | Description                                        |
+| ------------------------------- | -------------------------------------------------- |
+| `aria-label`, `aria-labelledby` | Name of the slider. Always set one                 |
+| `handle_labels`                 | Names of the two handles, default `['From', 'To']` |
+| `name`, `form`                  | For the hidden input                               |
+
+### Callbacks
+
+| Prop                                   | Called                                   |
+| -------------------------------------- | ---------------------------------------- |
+| `onValueChange(value, result)`         | On every change by the user              |
+| `onValueCommit(value, result)`         | When a drag, press or key stroke ends    |
+| `onChange(result)`, `onFinish(result)` | The same moments, ion.rangeSlider style  |
+| `onStart(result)`                      | Once, after mounting                     |
+| `onUpdate(result)`                     | After `update()` or `reset()` on the ref |
+
+`result` has `from`, `to`, `min`, `max`, each with `_pretty`, plus `from_percent`, `from_value` and so on. See [`SliderResult`](./src/types.ts).
+
+## Ref
+
+```tsx
+const slider = useRef<IonRangeSliderRef>(null)
+
+slider.current.update({ max: 500, from: 120 }) // merge options
+slider.current.reset() // back to the last given from/to
+slider.current.focus()
+slider.current.getResult()
+```
+
+A later change of a prop wins over what `update()` set for it. With a controlled `value`, change the value instead.
+
 ## Contributing
 
-Contributions are what make the open source community such an amazing place to be learn, inspire, and create. Any contributions you make are **greatly appreciated**.
+See [CONTRIBUTING.md](./CONTRIBUTING.md).
 
-1. Fork the Project
-2. Create your Feature Branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your Changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the Branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
-
-<!-- LICENSE -->
 ## License
 
-Distributed under the MIT License. See `LICENSE` for more information.
-
-<!-- CONTACT -->
-## Contact
-
-GiPyeong Lee - [@gipyeong](https://linkedin.com/in/gipyeong-lee-85734396) - gipyeong.lee@gmail.com
-
-Project Link: [https://github.com/gipyeong-lee/react-ion-slider](https://github.com/gipyeong-lee/react-ion-slider)
-
-## Reference
-
-[Best Readme Template](https://github.com/othneildrew/Best-README-Template)
+[MIT](./LICENSE). The skins are derived from [ion.rangeSlider](https://github.com/IonDen/ion.rangeSlider) by Denis Ineshin, also MIT.
